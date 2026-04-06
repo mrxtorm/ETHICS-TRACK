@@ -1,0 +1,139 @@
+/* ui-modern.css — modern UI refinements (adds interactions while preserving core design)
+   Place after main styles so these rules can augment/override where desired.
+*/
+:root{
+  --ui-surface: #ffffff;
+  --ui-muted: #F1F5F9;
+  --ui-border: rgba(15,23,42,0.06);
+  --ui-radius: 10px;
+  --ui-radius-lg: 16px;
+  --ui-primary: #2563EB;
+  --ui-focus: rgba(37,99,235,0.18);
+  --ui-shadow-sm: 0 6px 20px rgba(2,6,23,0.08);
+  --ui-shadow-md: 0 12px 36px rgba(2,6,23,0.12);
+}
+
+/* Smooth transitions for interactive elements */
+button, .btn, .form-control, select, textarea, a {
+  transition: all 180ms cubic-bezier(.2,.9,.25,1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Buttons — subtle glassy style and accessible focus */
+.btn, button[type="submit"], input[type="button"], input[type="submit"] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+  border: 1px solid var(--ui-border);
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--ui-primary), #1e40af) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--ui-shadow-md); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary { background: var(--ui-surface); border: 1px solid var(--ui-border); color: var(--ui-primary); }
+.btn-outline { background: transparent; border: 1px dashed var(--ui-border); }
+
+/* Small ripple for clicks */
+.ripple { position: relative; overflow: hidden; }
+.ripple .ink { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,0.26); animation: ripple 600ms linear; pointer-events: none; }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* Inputs — easier to scan, larger hit targets */
+.form-control {
+  border-radius: calc(var(--ui-radius) - 2px);
+  border: 1px solid var(--ui-border);
+  padding: 12px 14px;
+  background: #fff;
+}
+.form-control:focus { box-shadow: 0 6px 24px var(--ui-focus); border-color: var(--ui-primary); }
+
+/* Floating label container support */
+.input-with-label { position: relative; }
+.input-with-label label { position: absolute; left: 12px; top: 12px; font-size: 13px; color: #64748B; transition: transform 120ms, font-size 120ms, top 120ms; pointer-events: none; }
+.input-with-label input:focus + label,
+.input-with-label input:not(:placeholder-shown) + label,
+.input-with-label textarea:focus + label,
+.input-with-label textarea:not(:placeholder-shown) + label { transform: translateY(-18px); font-size: 12px; color: var(--ui-primary); top: 8px; }
+
+/* Tables — sticky header, subtle zebra, more whitespace */
+.table-container table thead th { position: sticky; top: 0; background: #fff; z-index: 2; }
+.table-container table tbody tr:nth-child(even) { background: var(--ui-muted); }
+.table-container table td, .table-container table th { padding: 14px 16px; }
+.table-container { border-radius: var(--ui-radius-lg); overflow: hidden; }
+
+/* Utilities */
+.soft-shadow { box-shadow: var(--ui-shadow-sm); }
+.chip { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:var(--ui-muted); font-weight:600; }
+
+/* Small responsive tweaks */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width:720px){ .btn { width: 100%; display:block; } }
+
+/* Ensure disabled buttons remain visible (dimmed) rather than outline-only */
+.btn:disabled, .btn[disabled] {
+  opacity: 0.65;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* Table-controls filter selects: avoid cropped default text by providing sensible min/max widths */
+.table-controls .form-control.form-control-sm {
+  min-width: 160px;
+  width: auto;
+  /* allow longer placeholders to show without cropping */
+  max-width: none;
+  white-space: nowrap;
+  padding-right: 36px; /* reserve space for native dropdown arrow */
+}
+
+/* Specific sensible defaults for filters to avoid cropped placeholder text */
+.table-controls select[name="role"] { min-width: 180px; }
+.table-controls select[name="department"] { min-width: 240px; }
+.table-controls select[name="course"] { min-width: 220px; }
+.table-controls select[name="position"] { min-width: 160px; }
+
+@media (max-width:720px){
+  .table-controls .form-control.form-control-sm,
+  .table-controls select[name="department"],
+  .table-controls select[name="course"] { min-width: 140px; max-width: 100%; padding-right: 28px; }
+}
+
+/* Increase height and vertical alignment so selects match primary buttons */
+.table-controls .form-control.form-control-sm {
+  height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+}
+.table-controls .form-control.form-control-sm option { padding: 8px 12px; }
+.table-controls .btn-sm { height: 48px; padding: 10px 16px; border-radius: 12px; }
+
+@media (max-width:720px){
+  .table-controls .form-control.form-control-sm,
+  .table-controls .btn-sm { height: 44px; padding: 8px 12px; }
+}
+
+/* Make the controls container taller and center items to match taller controls */
+.table-controls {
+  align-items: center;
+  padding: 12px 14px;
+  min-height: 64px;
+}
+.card-filters { padding: 14px; }
+.table-controls .controls-left { display:flex; align-items:center; gap:10px; }
+.table-controls .controls-left .form-group { margin:0; }
+
+/* Ensure tables have breathing room at the bottom so they never touch/overflow the viewport */
+.table-container, .table-responsive {
+  margin-bottom: 64px; /* reserve larger space so table blocks don't visually pass the fixed footer */
+}
+
+/* When a table is inside a card or other container, prefer padding on the parent instead */
+.card .table-container { margin-bottom: 0; padding-bottom: 12px; }

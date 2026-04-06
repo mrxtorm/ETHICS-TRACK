@@ -1,0 +1,20 @@
+/**
+ * EthicsTrack – Base styles for login and register pages only
+ * Variables and body styles; auth.css adds the card and form styling.
+ */
+:root {
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --surface: #ffffff;
+    --radius: 16px;
+    --shadow: 0 8px 32px rgba(37, 99, 235, 0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 50%, #e0e7ff 100%);
+    min-height: 100vh;
+    color: #334155;
+}
